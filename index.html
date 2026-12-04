@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Atelier de l'Horloger</title>
+<!-- Carte du lien (WhatsApp, SMS...) : titre, phrase, photo -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrjiop96.github.io/atelier-horloger/">
+<meta property="og:title" content="L'Atelier de l'Horloger">
+<meta property="og:description" content="Un mystère t'attend, Justine… Pousse la porte de l'horloger.">
+<meta property="og:image" content="https://mrjiop96.github.io/atelier-horloger/img/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Un mystère t'attend, Justine… Pousse la porte de l'horloger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gear" viewBox="-50 -50 100 100">
+    <g fill="currentColor">
+      <rect x="-8" y="-49" width="16" height="22" rx="2"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(45)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(90)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(135)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(180)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(225)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(270)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(315)"/>
+      <path fill-rule="evenodd" d="M0-36a36 36 0 1 1 0 72a36 36 0 1 1 0-72zM0-12a12 12 0 1 0 0 24a12 12 0 1 0 0-24z"/>
+    </g>
+  </symbol>
+</svg>
+
+<header id="hud" hidden>
+  <div class="hud-titre">L'Atelier de l'Horloger</div>
+  <div class="hud-fragments" title="Fragments trouvés">
+    <span class="frag">?</span><span class="frag">?</span><span class="frag">?</span>
+  </div>
+  <div class="hud-droite">
+    <span id="chrono">00:00</span>
+    <button id="btn-plein" class="btn-petit btn-plein" type="button" title="Plein écran" aria-label="Plein écran" hidden>⛶</button>
+    <button id="btn-indice" class="btn-petit" type="button">Indice</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div id="devanture" class="devanture-cadre"></div>
+    <h1>L'Atelier de l'Horloger</h1>
+    <p class="sous-titre">Un escape game pour <span class="prenom"></span></p>
+    <div class="parchemin">
+      <p>Maître Anselme, le vieil horloger du quartier, a fermé boutique du jour au lendemain. Avant de disparaître, il a laissé quelque part un coffre à ton nom… puis il a tout verrouillé.</p>
+      <p>Fouille la boutique, ramasse ce qui peut servir, et trouve les trois fragments qui ouvrent le coffre. Le chrono démarre dès que tu passes la porte.</p>
+    </div>
+    <ul class="regles">
+      <li>Touche un objet pour l'examiner.</li>
+      <li>Touche un objet de ton inventaire pour le prendre en main, puis touche l'endroit où l'utiliser.</li>
+      <li>Bloquée ? Le bouton <b>Indice</b> en haut à droite t'aide sur ta prochaine étape.</li>
+    </ul>
+    <button class="btn" id="btn-commencer" type="button">Pousser la porte</button>
+  </section>
+
+  <!-- JEU -->
+  <section id="jeu" hidden>
+    <div class="piece-tete">
+      <button class="piece-nom" id="piece-nom" type="button" title="Relire la description"></button>
+      <button class="btn-petit" id="b-reperer" type="button">Repérer les objets</button>
+    </div>
+    <div id="scene-cadre" class="scene-cadre">
+      <div id="scene" class="scene"></div>
+      <button class="cam cam-g" id="cam-g" type="button" aria-label="Regarder à gauche" hidden>‹</button>
+      <button class="cam cam-d" id="cam-d" type="button" aria-label="Regarder à droite" hidden>›</button>
+      <p class="legende" id="piece-desc"></p>
+      <div id="bulle" class="bulle" hidden></div>
+    </div>
+    <div class="inventaire">
+      <p class="inv-titre">Inventaire</p>
+      <div id="inventaire-items"></div>
+    </div>
+  </section>
+
+  <!-- BON CADEAU -->
+  <section id="bon" hidden>
+    <p class="bravo">Le couvercle se soulève…<br>Bravo <span class="prenom"></span>, tu t'es échappée !</p>
+    <div class="bon-carte">
+      <svg class="bon-gear g1"><use href="#gear"/></svg>
+      <svg class="bon-gear g2"><use href="#gear"/></svg>
+      <p class="bon-sur">Bon cadeau</p>
+      <h2 id="bon-cadeau"></h2>
+      <p id="bon-lieu" class="bon-lieu"></p>
+      <p class="bon-pour">Pour <span class="prenom"></span> · offert par <span id="bon-de"></span></p>
+      <p id="bon-message" class="bon-message"></p>
+      <p id="bon-validite" class="bon-validite"></p>
+    </div>
+    <p class="score" id="score"></p>
+    <p class="centre actions">
+      <button class="btn-petit" id="b-rejouer" type="button">Rejouer</button>
+    </p>
+  </section>
+
+</main>
+
+<div id="examen" class="voile" hidden>
+  <div class="fenetre fenetre-examen">
+    <button class="fermer" id="ex-fermer" type="button" aria-label="Fermer">✕</button>
+    <h3 id="ex-titre"></h3>
+    <div id="ex-corps"></div>
+  </div>
+</div>
+
+<div id="fenetre-indice" class="voile" hidden>
+  <div class="fenetre">
+    <h3>Indices</h3>
+    <ol id="liste-indices"></ol>
+    <p class="fenetre-boutons">
+      <button class="btn-petit" id="b-indice-suivant" type="button">Révéler un indice</button>
+      <button class="btn" id="b-indice-fermer" type="button">Fermer</button>
+    </p>
+  </div>
+</div>
+
+<div id="pause" class="voile pause" hidden>
+  <div class="pause-carte">
+    <svg class="pause-gear"><use href="#gear"/></svg>
+    <h3>Pause</h3>
+    <p>Le temps s'est arrêté pendant ton absence.</p>
+    <p class="pause-action">Clique n'importe où pour reprendre</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="js/etat.js"></script>
+<script src="js/enigmes.js"></script>
+<script src="js/objets.js"></script>
+<script src="js/zones.js"></script>
+<script src="js/decors.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
