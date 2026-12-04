@@ -1,7 +1,7 @@
 // ===== À PERSONNALISER =====
 // Change seulement le texte entre guillemets.
 window.CONFIG = {
-  prenom: "Justine",                                   // prénom de la personne qui joue
+  cadeauPour: ["Justine", "Juju"],                   // qui a le bon à la fin (le joueur tape son prénom au début)
   offertPar: "Marine et Nicolas",                      // qui offre
   cadeau: "Sport 2000",                 // le cadeau (grand titre du bon)
   lieu: "Un bon d'achat à utiliser dans ton magasin Sport 2000",  // précision sous le titre
@@ -10,13 +10,15 @@ window.CONFIG = {
   suivi: "atelier-horloger-7408d289723e"               // canal ntfy : abonne-toi à ce nom dans l'appli ntfy pour être prévenu
 };
 
-// Un lien par joueur : …/?j=Paul remplace le prénom.
-(function () {
-  var j = new URLSearchParams(location.search).get('j');
-  if (j && j.trim()) {
-    j = j.trim().slice(0, 30);
-    // Pas Justine : pas de bon cadeau à la fin, juste « Bravo, vous avez fini ! ».
-    window.CONFIG.invite = [window.CONFIG.prenom.toLowerCase(), 'juju'].indexOf(j.toLowerCase()) < 0;
-    window.CONFIG.prenom = j.charAt(0).toUpperCase() + j.slice(1).toLowerCase();
-  }
-})();
+// Prénom du joueur : tapé sur l'écran d'accueil, ou donné par le lien …/?j=Paul.
+// Pas dans cadeauPour (casse ignorée) : pas de bon à la fin, juste « Bravo, vous avez fini ! ».
+window.CONFIG.prenom = '';
+window.CONFIG.choisirPrenom = function (nom) {
+  nom = String(nom || '').trim().slice(0, 30);
+  if (!nom) { return false; }
+  var liste = window.CONFIG.cadeauPour.map(function (n) { return n.toLowerCase(); });
+  window.CONFIG.invite = liste.indexOf(nom.toLowerCase()) < 0;
+  window.CONFIG.prenom = nom.charAt(0).toUpperCase() + nom.slice(1).toLowerCase();
+  return true;
+};
+window.CONFIG.prenomLien = new URLSearchParams(location.search).get('j') || '';

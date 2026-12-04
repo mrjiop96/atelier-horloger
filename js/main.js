@@ -358,9 +358,18 @@ window.Jeu = (function () {
     }
   }
 
+  function appliquerPrenom() {
+    document.querySelectorAll('.prenom').forEach(function (el) { el.textContent = C.prenom; });
+    document.querySelectorAll('.pour-prenom').forEach(function (el) { el.hidden = !C.prenom; });
+  }
+
   // ---------- démarrage ----------
   function demarrer() {
-    document.querySelectorAll('.prenom').forEach(function (el) { el.textContent = C.prenom; });
+    // Prénom : celui du lien (?j=), sinon celui de la partie en cours ; sinon le joueur le tape à l'accueil.
+    if (C.choisirPrenom(C.prenomLien) || C.choisirPrenom(S.prenom)) { S.prenom = C.prenom; Etat.save(); }
+    $('#prenom-saisi').value = C.prenom;
+    $('#prenom-saisi').addEventListener('keydown', function (e) { if (e.key === 'Enter') { $('#btn-commencer').click(); } });
+    appliquerPrenom();
     // Dégradés et motifs communs : posés une seule fois dans le sprite toujours présent (jamais caché).
     document.querySelector('#sprite').insertAdjacentHTML('beforeend', Decors.DEFS);
     $('#devanture').innerHTML = Decors.devanture();
@@ -370,7 +379,19 @@ window.Jeu = (function () {
     $('#piece-nom').addEventListener('click', montrerLegende);
     $('#piece-desc').addEventListener('click', function () { $('#piece-desc').classList.remove('visible'); });
     brancherCamera();
-    $('#btn-commencer').addEventListener('click', function () { passerPleinEcran(); if (!S.debut) { S.debut = Date.now(); Suivi.envoyer(C.prenom + ' a commencé', "La partie de l'Atelier de l'Horloger vient de démarrer.", 'clock3'); } ecran('jeu'); });
+    $('#btn-commencer').addEventListener('click', function () {
+      if (!S.debut) {
+        var champ = $('#prenom-saisi');
+        if (!C.choisirPrenom(champ.value)) {
+          champ.classList.remove('secoue'); void champ.offsetWidth; champ.classList.add('secoue'); champ.focus();
+          return;
+        }
+        S.prenom = C.prenom; appliquerPrenom();
+        S.debut = Date.now();
+        Suivi.envoyer(C.prenom + ' a commencé', "La partie de l'Atelier de l'Horloger vient de démarrer.", 'clock3');
+      }
+      passerPleinEcran(); ecran('jeu');
+    });
     $('#ex-fermer').addEventListener('click', fermer);
     $('#examen').addEventListener('click', function (e) { if (e.target.id === 'examen') { fermer(); } });
     brancherPleinEcran();

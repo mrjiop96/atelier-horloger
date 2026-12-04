@@ -300,6 +300,8 @@ button:disabled { opacity: .45; cursor: default; filter: none; }
 .devanture-cadre { margin: 0 auto 10px; max-width: 640px; }
 .devanture { width: 100%; display: block; border-radius: 6px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
 #intro .parchemin, #intro .regles { text-align: left; }
+.champ-prenom { margin: 18px 0 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.champ-prenom label { font-family: 'IM Fell English', Georgia, serif; font-size: 20px; color: var(--laiton); }
 
 /* ---------- scène dessinée ---------- */
 .piece-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; margin-bottom: 8px; }
