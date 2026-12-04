@@ -17,6 +17,13 @@ window.Etat = (function () {
   }
 
   var s, efface = false;
+  // Lien …/?reset : repart de zéro comme à la première ouverture (le paramètre est retiré de l'adresse).
+  var url = new URL(location.href);
+  if (url.searchParams.has('reset')) {
+    try { localStorage.removeItem(CLE); } catch (e) { /* mode privé */ }
+    url.searchParams.delete('reset');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) { /* cadre */ }
+  }
   try { s = JSON.parse(localStorage.getItem(CLE)) || neuf(); } catch (e) { s = neuf(); }
 
   return {
