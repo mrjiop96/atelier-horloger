@@ -231,6 +231,9 @@ window.Jeu = (function () {
   function victoire() {
     poser('fini');
     S.fin = Date.now();
+    var n = Etat.totalIndices();
+    Suivi.envoyer(C.prenom + ' a réussi !', 'Temps : ' + format(duree()) + ' · ' +
+      (n === 0 ? 'aucun indice' : n + ' indice' + (n > 1 ? 's' : '')), 'trophy');
     $('#examen').hidden = true;
     ecran('bon');
     confettis();
@@ -328,13 +331,17 @@ window.Jeu = (function () {
 
   // ---------- bon cadeau ----------
   function remplirBon() {
+    if (C.invite) {
+      $('#bon .bravo').innerHTML = 'Le couvercle se soulève…<br>Bravo, vous avez fini !';
+      $('#bon .bon-carte').hidden = true;
+    }
     $('#bon-cadeau').textContent = C.cadeau;
     $('#bon-lieu').textContent = C.lieu;
     $('#bon-de').textContent = C.offertPar;
     $('#bon-message').textContent = C.message;
     $('#bon-validite').textContent = C.validite;
     var sec = duree(), n = Etat.totalIndices();
-    $('#score').textContent = 'Évadée en ' + Math.floor(sec / 60) + ' min ' + (sec % 60) + ' s, avec ' +
+    $('#score').textContent = (C.invite ? 'Terminé en ' : 'Évadée en ') + Math.floor(sec / 60) + ' min ' + (sec % 60) + ' s, avec ' +
       (n === 0 ? 'aucun indice. Impressionnant.' : n + ' indice' + (n > 1 ? 's' : '') + '.');
   }
   function confettis() {
@@ -363,7 +370,7 @@ window.Jeu = (function () {
     $('#piece-nom').addEventListener('click', montrerLegende);
     $('#piece-desc').addEventListener('click', function () { $('#piece-desc').classList.remove('visible'); });
     brancherCamera();
-    $('#btn-commencer').addEventListener('click', function () { passerPleinEcran(); if (!S.debut) { S.debut = Date.now(); } ecran('jeu'); });
+    $('#btn-commencer').addEventListener('click', function () { passerPleinEcran(); if (!S.debut) { S.debut = Date.now(); Suivi.envoyer(C.prenom + ' a commencé', "La partie de l'Atelier de l'Horloger vient de démarrer.", 'clock3'); } ecran('jeu'); });
     $('#ex-fermer').addEventListener('click', fermer);
     $('#examen').addEventListener('click', function (e) { if (e.target.id === 'examen') { fermer(); } });
     brancherPleinEcran();

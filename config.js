@@ -6,5 +6,17 @@ window.CONFIG = {
   cadeau: "Sport 2000",                 // le cadeau (grand titre du bon)
   lieu: "Un bon d'achat à utiliser dans ton magasin Sport 2000",  // précision sous le titre
   message: "Tu as déjoué tous les pièges de Maître Anselme. À toi de choisir ce qui te fait plaisir !",
-  validite: ""
+  validite: "",
+  suivi: "atelier-horloger-7408d289723e"               // canal ntfy : abonne-toi à ce nom dans l'appli ntfy pour être prévenu
 };
+
+// Un lien par joueur : …/?j=Paul remplace le prénom.
+(function () {
+  var j = new URLSearchParams(location.search).get('j');
+  if (j && j.trim()) {
+    j = j.trim().slice(0, 30);
+    // Pas Justine : pas de bon cadeau à la fin, juste « Bravo, vous avez fini ! ».
+    window.CONFIG.invite = j.toLowerCase() !== window.CONFIG.prenom.toLowerCase();
+    window.CONFIG.prenom = j;
+  }
+})();
