@@ -16,7 +16,7 @@ window.CONFIG = {
   if (j && j.trim()) {
     j = j.trim().slice(0, 30);
     // Pas Justine : pas de bon cadeau à la fin, juste « Bravo, vous avez fini ! ».
-    window.CONFIG.invite = j.toLowerCase() !== window.CONFIG.prenom.toLowerCase();
-    window.CONFIG.prenom = j;
+    window.CONFIG.invite = [window.CONFIG.prenom.toLowerCase(), 'juju'].indexOf(j.toLowerCase()) < 0;
+    window.CONFIG.prenom = j.charAt(0).toUpperCase() + j.slice(1).toLowerCase();
   }
 })();
