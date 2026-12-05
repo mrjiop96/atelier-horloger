@@ -3,9 +3,9 @@
 window.CONFIG = {
   cadeauPour: ["Justine", "Juju"],                   // qui a le bon à la fin (le joueur tape son prénom au début)
   offertPar: "Marine et Nicolas",                      // qui offre
-  cadeau: "Sport 2000",                 // le cadeau (grand titre du bon)
-  lieu: "Un bon d'achat à utiliser dans ton magasin Sport 2000",  // précision sous le titre
-  message: "Tu as déjoué tous les pièges de Maître Anselme. À toi de choisir ce qui te fait plaisir !",
+  cadeau: "Surprise !",                 // le cadeau (grand titre du bon)
+  lieu: "Tu vas recevoir dans ta boîte aux lettres un cadeau pour ton nouveau hobby !",  // précision sous le titre
+  message: "",
   validite: "",
   suivi: "atelier-horloger-7408d289723e"               // canal ntfy : abonne-toi à ce nom dans l'appli ntfy pour être prévenu
 };
